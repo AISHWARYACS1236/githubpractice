@@ -1,16 +1,6 @@
-
 name: EmployeeHub CI Pipeline
 
 on:
-  push:
-    branches:
-      - dev
-      - main
-
-  pull_request:
-    branches:
-      - main
-
   workflow_dispatch:
 
 jobs:
