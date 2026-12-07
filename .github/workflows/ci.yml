@@ -1,0 +1,29 @@
+
+name: EmployeeHub CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Check Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Check application files
+        run: |
+          echo "Checking EmployeeHub application..."
+
+          test -f index.html
+          test -f style.css
+          test -f script.js
+
+          echo "All application files are available!"
+
+      - name: Build completed
+        run: echo "EmployeeHub build successful!"
