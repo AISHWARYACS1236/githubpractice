@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmployeeHub Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EmployeeHub</h1>
+        <p>Employee Management Dashboard</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Welcome to EmployeeHub!</h2>
+            <p>Manage your company employees easily.</p>
+        </section>
+
+        <section class="stats">
+            <div class="card">
+                <h3>Total Employees</h3>
+                <p>120</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Employees</h3>
+                <p>108</p>
+            </div>
+        </section>
+
+        <section class="employees">
+            <h2>Employee Directory</h2>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search employee..."
+            >
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeList">
+                    <tr>
+                        <td>Rahul</td>
+                        <td>IT</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>Priya</td>
+                        <td>HR</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>Arun</td>
+                        <td>Finance</td>
+                        <td>On Leave</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>EmployeeHub | DevOps Practice Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
