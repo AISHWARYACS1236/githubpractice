@@ -15,19 +15,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Download GitHub repository code
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      # Step 2: Debug GitHub repository details
+      - name: Check GitHub details
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Workflow: $GITHUB_WORKFLOW_REF"
+
+      # Step 3: Connect GitHub Actions to AWS
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
+      # Step 4: Login to Amazon ECR
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      # Step 5: Build and push Docker image
       - name: Build and push Docker image
         env:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}
